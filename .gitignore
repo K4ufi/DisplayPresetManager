@@ -1,0 +1,21 @@
+# Build outputs
+*.exe
+*.dll
+*.pdb
+*.zip
+bin/
+obj/
+.vs/
+
+# Personal settings and diagnostics
+settings.json
+settings.backup.json
+settings.damaged*.json
+Recovery/
+Logs/
+*.log
+*.reg
+
+# Windows artifacts
+Thumbs.db
+Desktop.ini
