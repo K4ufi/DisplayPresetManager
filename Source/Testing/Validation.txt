@@ -1,0 +1,78 @@
+Validation — Display Preset Manager v1.0.20 Beta
+
+FIRST PUBLIC RELEASE — DEVELOPMENT TESTING SUMMARY
+
+Offline source checks passed:
+- Strict string, character and delimiter checks across all 11 C# modules.
+- Build paths, manifest, icon assets, version metadata and package integrity.
+- Slider mapping and ordering, gamma/contrast/brightness calculations,
+  legacy brightness precision and tonal-range validation.
+- RivaTuner 2.24 color scheme and linked Launcher hotkey decoding against
+  supplied calibration samples; parser checks and duplicate handling.
+- Assembly-level System32 native import policy checked in source. Direct
+  P/Invokes target user32.dll, gdi32.dll or dwmapi.dll with no per-method
+  search-path overrides.
+These are offline checks, not a Windows compilation, runtime test or
+independent security audit.
+
+Reported Windows testing:
+Development testing used an AMD RX 9070 XT and one SDR monitor. The tester
+reported successful compilation and testing of:
+- New, duplicate, rename, reorder, delete and protected Original.
+- Live preview, Keep & save, Revert and automatic 15-second revert.
+- Configuration persistence after normal restart and Windows reboot.
+- DPM import/export and supported RivaTuner registry and backup import,
+  including linked shortcuts, conflicting hotkeys and cancellation.
+- Global preset hotkeys and the toggle, including during the tested games.
+- Tray menu, double-click, close/minimize behavior and normal exit.
+- Recovery after forced termination, Windows startup and single instance.
+- 125%, 150% and 200% Windows display scaling.
+- Shared slider scales and existing RivaTuner-imported values, plus a newly
+  saved native gamma 2.00 preset with a working in-game hotkey.
+
+For the v1.0.20 build, the tester reported successful compilation and
+launch, normal title bar and UI controls, preset application, hotkeys,
+Original restoration and normal exit. The tester also ran the included
+--self-test on the locally compiled v1.0.20 executable and reported PASS
+(screenshot verified on 2026-12-22). This includes the native DLL import
+policy metadata check. The above development checks were
+not all repeated on the final build. Runtime results have not been
+independently reproduced in the source-creation environment.
+
+Antivirus review:
+The tester's locally compiled v1.0.20 EXE was reported by VirusTotal
+as 3/69 detections at the time of review. These are unresolved findings,
+not confirmed malware or confirmed false positives. Exact report:
+https://www.virustotal.com/gui/file/70268d86a5965777d23226de62a1bec36592d82d80080a398c2b41aceb24335c
+SHA-256:
+70268d86a5965777d23226de62a1bec36592d82d80080a398c2b41aceb24335c
+No security-scan result is claimed for a different build or archive.
+Review detections rather than disabling protection.
+
+Remaining / regression checks:
+- Build.cmd, then DisplayPresetManager.exe --self-test. The test checks
+  calculations, configuration behavior, parser data and compiled assembly
+  metadata, including the native import-search policy. PASS was reported
+  for the tester's v1.0.20 build; repeat when rebuilding or modifying code.
+- Check normal launch and startup with --tray. Test light, dark and
+  system themes, title bar, menus, sliders, dialogs and high DPI.
+- Test preset and hotkey lifecycle, collisions, reserved shortcuts,
+  preview/revert/save, tray actions and original restoration.
+- Confirm equal slider positions for equal imported/native adjustment
+  values and preserve exact imported fractional brightness values.
+- Test JSON round trips, extended native settings, backup recovery and
+  RivaTuner import from both sources without applying imported presets.
+- In a safe SDR environment, test crash recovery approve/decline and
+  startup with pending records; use moderate settings and be prepared
+  to restore normal appearance through Windows or GPU controls.
+- Verify native system DLLs load from the expected Windows locations
+  using a trusted inspection tool. Do not introduce a malicious or test
+  DLL into the application's working directory.
+- Multi-monitor SDR, reconnect/disconnect during preview, mirrored
+  outputs, mixed SDR/HDR, all-HDR startup and changes of display mode
+  require hardware testing. Verify DPM never knowingly adjusts an
+  incompatible or different physical display.
+- Other graphics hardware, games and display modes remain unverified.
+
+Do not interpret these notes as certification, warranty, a guarantee of
+recovery or a guarantee of compatibility with any game or anti-cheat system.
