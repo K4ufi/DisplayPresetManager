@@ -63,6 +63,42 @@ complete license, including its warranty disclaimer and limitation of liability.
   Windows-following appearance.
 - Local configuration, backups and diagnostic logs.
 
+## Building DPM
+
+There is no prebuilt release. DPM is built locally from the source in this
+repository. The build uses the C# compiler (`csc.exe`) that ships with
+Windows .NET Framework 4.x, from `%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319`
+(or `Framework` if the 64-bit compiler is absent). It needs no SDK, Visual
+Studio or package download, does not download tools and does not launch the
+resulting executable.
+
+1. Use Windows 10 or Windows 11 with .NET Framework 4.8.
+2. Get the source with `git clone` or by downloading the repository.
+3. Double-click `Build.cmd`, or run it from a Command Prompt in the
+   repository folder.
+4. On success it prints `Build successful` and creates
+   `DisplayPresetManager.exe` in the repository folder. If the compiler is not
+   found or the build fails, it prints the reason and waits for a key press.
+5. Optionally, run the self-test with DPM closed:
+
+   ```cmd
+   DisplayPresetManager.exe --self-test
+   ```
+
+   The self-test checks calculations, configuration handling, parsers and
+   assembly metadata. It does not change display settings, startup
+   registration or saved configuration.
+
+Notes:
+
+- The EXE is unsigned and is excluded from git by `.gitignore`. Rebuild after
+  pulling changes.
+- Unsigned, locally built executables can trigger antivirus heuristics. See
+  [Beta testing and security](#beta-testing-and-security) and review any
+  detection rather than disabling protection.
+- To rebuild, close any running copy of DPM first so that the EXE is not
+  locked.
+
 ## Requirements and running DPM
 
 - Windows 10 or Windows 11 with .NET Framework 4.8.
@@ -71,14 +107,8 @@ complete license, including its warranty disclaimer and limitation of liability.
 - Close RivaTuner and other color-adjustment utilities before use if they
   would compete for control of the same gamma ramp.
 
-Extract the downloaded ZIP into a permanent folder. If a portable release
-includes `DisplayPresetManager.exe`, launch that executable. If you have the
-source archive, run `Build.cmd` on Windows and then launch the generated EXE.
-
-The executable is unsigned. The source and build script are included so that
-you can inspect the code and compile it yourself. The build script uses the
-installed Windows .NET Framework C# compiler, does not download tools and does
-not automatically launch the resulting executable.
+[Build DPM](#building-dpm), then launch `DisplayPresetManager.exe`. Move the
+EXE to a permanent folder first if you plan to use **Start with Windows**.
 
 ## Quick start
 
@@ -263,7 +293,7 @@ disable security controls or assume that a clean scan guarantees safety.
 See [validation notes](Source/Testing/Validation.txt) for the test status
 and remaining checks.
 
-## Source and building
+## Repository contents
 
 The repository includes:
 
@@ -273,16 +303,6 @@ The repository includes:
 - `Screenshots/` — application screenshots.
 - `Source/Testing/Validation.txt` — validation status and regression checklist.
 - `LICENSE.txt` — complete GPLv3 license.
-
-Run the included calculation, configuration and assembly-metadata self-test
-after building, with DPM closed:
-
-```cmd
-DisplayPresetManager.exe --self-test
-```
-
-The self-test does not change display settings, startup registration or saved
-configuration.
 
 ## References
 
